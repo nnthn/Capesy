@@ -6,6 +6,7 @@
     $$ = function(s, r) {
       return [].slice.call((r || d).querySelectorAll(s))
     };
+  var siteRoot = new URL('../', d.currentScript.src);
   var EP = 'PASTE_APPS_SCRIPT_URL_HERE',
     MAX = 3;
 
@@ -119,7 +120,7 @@
       mode: 'no-cors',
       body: b
     }).then(function() {
-      location.href = '/thank-you/'
+      location.href = new URL('thank-you/', siteRoot).href
     }).catch(function() {
       sh('Could not send. Please email capesynaturals@gmail.com.')
     })
